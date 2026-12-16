@@ -74,7 +74,7 @@ body.pub .priv{display:none}
 <body>
 <header>
   <h1>Saoner 1.4-Acre Layout Studio <span style="color:var(--amber)">v2.1</span></h1>
-  <span class="sub">Saoner, Nagpur district · concept layout for discussion · build 2026-12-14</span>
+  <span class="sub">Saoner, Nagpur district · concept layout for discussion · build 2026-12-16</span>
   <span class="sp"></span>
   <button class="btn" onclick="resetAll()">Reset all</button>
   <button class="btn" onclick="toggleModal(true)">How to use</button>
@@ -213,6 +213,7 @@ body.pub .priv{display:none}
     const edges = { S: E(C.SW, C.SE, 'South'), E: E(C.SE, C.NE, 'East'), N: E(C.NE, C.NW, 'North'), W: E(C.NW, C.SW, 'West') };
     const distGE = (e, d) => ge(e.n, e.c + d), distLE = (e, d) => le(e.n, e.c + d);
     const parcelHS = Object.values(edges).map(e => ge(e.n, e.c));
+    p.cwW = Math.min(p.cwW, Math.max(3, p.roadW - 1.2));   // concrete can't be wider than the road minus drains
     const R = p.roadW, far = 400;
 
     // --- open space along west (wooded) edge, sized to osPct by bisection
@@ -440,6 +441,7 @@ body.pub .priv{display:none}
     };
     if (Math.abs(stats.check) > 0.5) warn.push('Area closure error ' + stats.check.toFixed(2) + ' m2');
     if (os.length) { osInfo.access = roads.some(r => { const ccw = area(os) > 0; for (let i = 0; i < os.length; i++) { const a = os[i], b = os[(i + 1) % os.length], d = sub(b, a); if (len(d) < 0.5) continue; const on = norm(ccw ? [d[1], -d[0]] : [-d[1], d[0]]); if (inPoly(add(mul(add(a, b), 0.5), mul(on, 0.4)), r.poly)) return true; } return false; });
+      if (p.roadW < 9) warn.push(`Roads of ${p.roadW} m are NOT allowed for this layout: UDCPR Table 3A needs at least 9 m (6 m only for EWS plots of 100 m² or less). Shown for comparison only.`);
       if (!osInfo.access) warn.push('Open space has no road frontage (UDCPR 3.4.8 needs independent access).'); }
     stats.osTarget = osTarget; stats.osInfo = osInfo;
     return { params: p, osInfo, parcel, edges, U, V, os, osW, roads, routes, centrelines, gate, plots, wall, stats, warn,
@@ -751,6 +753,7 @@ body.pub .priv{display:none}
     { id: 'D', name: 'D. Central spine 9 m, NE park', p: { scheme: 'spine', roadW: 9, cwW: 5.5, osMode: 'NE', frontage: 10, villas: 0 } },
     { id: 'E', name: 'E. Central spine 9 m, wide bungalow plots', p: { scheme: 'spine', roadW: 9, cwW: 5.5, osMode: 'NE', frontage: 13, villas: 0 } },
     { id: 'F', name: 'F. Option A + 2 show villas', p: { scheme: 'twin', roadW: 9, cwW: 5.5, osMode: 'NE', frontage: 10, villas: 2 } },
+    { id: 'G', name: 'G. 6 m roads (NOT allowed, comparison only)', p: { scheme: 'twin', roadW: 6, cwW: 4.5, osMode: 'NE', frontage: 10, villas: 0 } },
     { id: 'X', name: 'v2 as published (west strip - fails UDCPR)', p: { scheme: 'twin', roadW: 9, cwW: 5.5, osMode: 'strip', frontage: 10, villas: 0 } }
   ];
 
@@ -868,6 +871,14 @@ let VA = null;
 
 // ---------- controls
 const CTL = [
+  ['Change the plan: road width and plot size', [
+    ['prm', 'roadW', 'Road width (9 m is the legal minimum)', 6, 12, 0.5, 'm'],
+    ['prm', 'cwW', 'Concrete part of the road', 3.5, 7.5, 0.25, 'm'],
+    ['prm', 'midDepth', 'Plot depth (middle rows)', 10, 22, 0.5, 'm'],
+    ['prm', 'frontage', 'Plot width (road frontage)', 6, 15, 0.5, 'm'],
+    ['prm', 'osPct', 'Recreational open space', 10, 20, 0.5, '%'],
+    ['prm', 'villas', 'Show villas (build-to-suit)', 0, 4, 1, 'no'],
+    ]],
   ['Layout scheme', [
     ['prm', 'scheme', 'Road pattern', 'sel', [['twin', 'Twin cul-de-sacs (E-W roads)'], ['spine', 'Central N-S spine road']]],
     ['prm', 'osMode', 'Park (10% open space)', 'sel', [['NE', 'Compact park at NE (Vaastu best)'], ['W', 'Compact park at west'], ['strip', 'Old west strip (fails UDCPR)']]],
@@ -876,14 +887,6 @@ const CTL = [
     ['prm', 'gateFromNE', 'Gate centre from NE corner', 5, 80, 0.5, 'm'],
     ['prm', 'gateW', 'Gate width', 4, 9, 0.5, 'm'],
     ['prm', 'axisBearing', 'Row axis bearing', 100, 120, 0.5, '°']]],
-  ['Layout', [
-    ['prm', 'roadW', 'Internal road ROW', 7.5, 12, 0.5, 'm'],
-    ['prm', 'cwW', 'CC carriageway', 3.75, 7.5, 0.25, 'm'],
-    ['prm', 'midDepth', 'Middle row plot depth', 12, 20, 0.5, 'm'],
-    ['prm', 'frontage', 'Target plot frontage', 7.5, 15, 0.5, 'm'],
-    ['prm', 'osPct', 'Recreational open space', 10, 20, 0.5, '%'],
-    ['prm', 'villas', 'Show villas (build-to-suit)', 0, 4, 1, 'no'],
-    ]],
   ['Market', [
     ['fin', 'plotRate', 'Plot rate', 900, 3000, 25, '₹/sqft'],
     ['fin', 'absorption', 'Sales speed', 0.5, 4, 0.25, 'plots/mo'],
@@ -893,7 +896,7 @@ const CTL = [
     ['fin', 'vastuPrem', 'East/North-facing premium', 0, 10, 1, '%']]]
 ];
 function buildControls() {
-  const el = document.getElementById('controls'); let h = `<button class="btn mobtog" onclick="document.getElementById('controls').classList.toggle('open')">⚙ Layout controls ▾</button>`;
+  const el = document.getElementById('controls'); let h = `<button class="btn mobtog" onclick="document.getElementById('controls').classList.toggle('open')">Change roads and plot sizes ▾</button>`;
   for (const [g, list] of CTL.filter(c => !(PUB && c[0] === 'Market'))) {
     h += `<div class="grp"><h3>${g}</h3>`;
     for (const [o, k, lab, mn, mx, st, u] of list) {
@@ -905,7 +908,7 @@ function buildControls() {
   }
   h += `<div class="grp"><h3>Boundary wall</h3><div class="ctl"><select id="wallMode"><option value="repair">Existing wall - repair & coping</option><option value="new">New 230 mm brick wall</option></select></div></div>`;
   if (!PUB) h += `<div class="grp"><h3>Status</h3><div class="note" style="font-size:12px">Boundary traced by Aranya on Google Maps: 5,618 m² measured vs 5,657.82 m² on the deed (0.7% short). ${SITE.deed.land_cost_inr ? 'Land cost ' + cr(SITE.deed.land_cost_inr) + '. ' : ''}The only access seen is the lane from Saoner Rd behind SBI.</div></div>`;
-  el.innerHTML = h;
+  el.innerHTML = h; el.classList.add('open');
   el.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => {
     const o = inp.dataset.o === 'prm' ? prm : fin, k = inp.dataset.k;
     o[k] = inp.type === 'checkbox' ? inp.checked : parseFloat(inp.value); recalc();
@@ -962,7 +965,7 @@ function toggleModal(on) { document.getElementById('modal').style.display = on ?
 
 // ---------- comments (private suite only; stored in D1 via /api/comments)
 let CMTS = [], cmtArm = false;
-const LAYOUT_VER = 'v2.1-2026-12-14';
+const LAYOUT_VER = 'v2.1-2026-12-16';
 async function loadComments() { if (!PRIV) return; try { const r = await fetch('/api/comments?project=saoner', { credentials: 'same-origin' }); if (r.ok) { CMTS = (await r.json()).comments || []; draw(); if (tab === 'cmt') renderTab(); } } catch (e) { } }
 function armComment() { if (view.mode !== '2d') setMode('2d'); cmtArm = !cmtArm; document.getElementById('cmtbar').style.display = cmtArm ? 'block' : 'none'; document.getElementById('bcmt').classList.toggle('on', cmtArm); }
 async function placeComment(p) {
