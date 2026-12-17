@@ -3,50 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saoner 1.4-Acre Layout Studio v2.1 - 3D, CAD, BOQ, Vaastu & UDCPR</title>
+<title>Saoner 1.4-Acre Layout Studio v3 - 3D, CAD, BOQ, Vaastu & UDCPR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1117;--panel:#141a22;--panel2:#1a222c;--line:#2a3542;--ink:#e6edf3;--mute:#8b98a7;--amber:#f0a83a;--green:#4fb06d;--red:#e5534b;--blue:#58a6ff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{--bg:#eceef0;--panel:#ffffff;--panel2:#f3f5f6;--line:#e3e6e9;--ink:#131416;--mute:#5d5f60;--amber:#1b6c80;--green:#1e7b4f;--red:#b4261c;--blue:#1b6c80;--num:"IBM Plex Sans",system-ui,sans-serif;--warnbg:#fdecea;--okbg:#e6f4ec;--unkbg:#fff4d6}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-variant-numeric:tabular-nums}
 button,select,input{font:inherit;color:inherit}
-header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);flex-wrap:wrap}
 header h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.2px}
 header .sub{color:var(--mute);font-size:12px}
 header .sp{flex:1}
-.btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--amber)}.btn.on{background:var(--amber);color:#111;border-color:var(--amber);font-weight:600}
+.btn{background:var(--panel2);border:0;border-radius:8px;padding:7px 12px;min-height:36px;cursor:pointer;white-space:nowrap;font-weight:500}
+.btn:hover{background:#e6eaec}.btn.on{background:var(--amber);color:#fff;font-weight:600}.btn.pri{background:var(--amber);color:#fff;font-weight:600}.btn:disabled{opacity:.4;cursor:default}
 #app{display:grid;grid-template-columns:270px 1fr 460px;height:calc(100% - 49px)}
-aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:10px 12px}
-#right{overflow:hidden;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
-.grp{margin:0 0 14px}.grp h3{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--amber);margin:0 0 6px}
-.ctl{margin:6px 0}.ctl label{display:flex;justify-content:space-between;color:var(--mute);font-size:12px}.ctl label b{color:var(--ink);font-family:var(--mono);font-weight:500}
-.ctl input[type=range]{width:100%;accent-color:var(--amber)}
-.ctl select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:4px}
+aside{overflow:auto;padding:16px 18px !important;background:var(--panel);padding:10px 12px}
+#right{overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.grp{margin:0 0 14px}.grp h3{font-size:15px;color:var(--ink);margin:4px 0 6px;font-weight:600}
+.ctl{margin:6px 0}.ctl label{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}.ctl label b{color:var(--ink);font-family:var(--num);font-weight:500}
+.ctl input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+.ctl select{width:100%;min-height:40px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 .row2{display:flex;gap:6px;flex-wrap:wrap}
-#stage{position:relative;overflow:hidden;background:#0a0e13}
+#stage{position:relative;overflow:hidden;background:#0a0e13;color:#e6edf3}
 #cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
-#hud2{position:absolute;left:10px;bottom:10px;color:var(--mute);font-size:11px;background:#0d1117cc;padding:4px 8px;border-radius:5px}
+#hud2{position:absolute;left:10px;bottom:10px;color:#b8c2cc;font-size:11px;background:#0d1117cc;padding:4px 8px;border-radius:5px}
 #tip{position:absolute;pointer-events:none;background:#000d;border:1px solid var(--amber);border-radius:6px;padding:6px 8px;font-size:12px;display:none;white-space:nowrap}
 #warn{position:absolute;right:10px;top:10px;max-width:340px}
-#warn div{background:#3b1d1a;border:1px solid var(--red);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12px}
-.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+#warn div{background:var(--warnbg);color:var(--red);border:0;border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;background:var(--panel2);padding:4px 12px}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 11px;cursor:pointer;color:var(--mute);white-space:nowrap}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--amber)}
-.tabc{overflow:auto;padding:12px;flex:1}
+.tabc{overflow:auto;padding:16px;flex:1}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.card .k{color:var(--mute);font-size:11px}.card .v{font-family:var(--mono);font-size:16px;margin-top:2px}.card .s{color:var(--mute);font-size:11px}
+.card .k{color:var(--mute);font-size:11px}.card .v{font-family:var(--num);font-size:16px;margin-top:2px}.card .s{color:var(--mute);font-size:11px}
 .v.g{color:var(--green)}.v.r{color:var(--red)}.v.a{color:var(--amber)}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:left;vertical-align:top}
 th{color:var(--mute);font-weight:500;position:sticky;top:-12px;background:var(--panel)}
-td.n,th.n{text-align:right;font-family:var(--mono)}
+td.n,th.n{text-align:right;font-family:var(--num)}
 tr.grp td{color:var(--amber);font-weight:600;padding-top:10px}
 tr.tot td{font-weight:700;border-top:2px solid var(--line)}
-input.rate{width:78px;background:#0f2a18;border:1px solid #2f6b40;border-radius:4px;padding:2px 4px;text-align:right;font-family:var(--mono);color:#bff5cf}
-input.num{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:3px 5px;font-family:var(--mono)}
+input.rate{width:84px;background:var(--okbg);border:1px solid #b9dcc8;border-radius:6px;padding:4px 6px;text-align:right;font-family:var(--num);color:#0f5132}
+input.num{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:3px 5px;font-family:var(--num)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-bottom:10px}.fgrid label{font-size:11px;color:var(--mute)}
-.note{background:var(--panel2);border-left:3px solid var(--amber);padding:8px 10px;border-radius:4px;margin:8px 0;color:#cfd7e0}
+.note{background:var(--panel2);border-left:3px solid var(--amber);padding:10px 12px;border-radius:6px;margin:8px 0;color:var(--ink)}
 .note.red{border-left-color:var(--red)}.note.green{border-left-color:var(--green)}
 h4{margin:14px 0 6px;font-size:13px}
 ul{padding-left:18px;margin:4px 0}li{margin:2px 0}
@@ -54,7 +55,7 @@ ul{padding-left:18px;margin:4px 0}li{margin:2px 0}
 .chk li{list-style:none;margin-left:-18px}.chk li:before{content:"\2610  ";color:var(--amber)}
 #modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}
 #modal .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;max-width:640px;max-height:85vh;overflow:auto;padding:18px 22px}
-.sens td{text-align:center;font-family:var(--mono)}
+.sens td{text-align:center;font-family:var(--num)}
 .mobtog{display:none;width:100%;margin-bottom:8px}
 @media (max-width:1100px){
  header{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:6px;-webkit-overflow-scrolling:touch}
@@ -62,27 +63,81 @@ ul{padding-left:18px;margin:4px 0}li{margin:2px 0}
  #app{display:flex;flex-direction:column;height:auto}
  #stage{order:1;height:68vh;height:68svh}#controls{order:2}#right{order:3;height:auto}
  aside,#right{border:0}.tabc{max-height:none;overflow-x:auto}
- .mobtog{display:block}aside:not(.open) .grp{display:none}
- #hud{right:10px}#hud .btn{padding:4px 8px;font-size:12px}
+  #hud{right:10px}#hud .btn{padding:4px 8px;font-size:12px}
  #warn{top:auto;bottom:34px;left:10px;right:10px;max-width:none}
  .cards{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}
 }
 body.pub .priv{display:none}
 #cmtbar{position:absolute;left:10px;top:10px;z-index:5;display:none;background:#000c;border:1px solid var(--amber);color:var(--amber);padding:8px 10px;border-radius:8px;font-size:13px}
+
+/* v3 */
+header{background:var(--panel)}
+header .btn{min-height:40px}
+.menu{position:relative}.menu .pop{display:none;position:absolute;right:0;top:46px;background:var(--panel);border-radius:10px;padding:6px;z-index:20;min-width:220px;box-shadow:0 10px 30px #0003} /* taste-skill-ignore: overlay */
+.menu.open .pop{display:block} /* taste-skill-ignore: dropdown overlay */.menu .pop button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:6px;cursor:pointer}.menu .pop button:hover{background:var(--panel2)}
+.quick{background:var(--panel2);border-radius:12px;padding:12px;margin-bottom:12px}
+.quick h3{margin:0 0 8px;font-size:15px;color:var(--ink);text-transform:none;letter-spacing:0}
+.seg{display:flex;gap:4px;background:#e2e6e9;border-radius:9px;padding:3px;margin:4px 0 10px}
+.seg button{flex:1;border:0;background:none;border-radius:7px;min-height:40px;cursor:pointer;font-weight:500;color:var(--mute)}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600}
+.quick .ctl label b{font-size:15px;color:var(--ink);font-weight:600}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{border:0;border-radius:999px;padding:6px 12px;min-height:40px;font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chip.ok{background:var(--okbg);color:var(--green)}.chip.bad{background:var(--warnbg);color:var(--red)}.chip.unk{background:var(--unkbg);color:#7a5a00}
+#ruledetail{font-size:13px;margin:4px 0 8px;padding:8px 10px;border-radius:8px;background:var(--panel2);display:none}
+.delta{font-size:13px;color:var(--mute);margin:2px 0 4px}.delta b.up{color:var(--green)}.delta b.dn{color:var(--red)}
+details.adv{margin-top:8px}details.adv>summary{cursor:pointer;font-weight:600;padding:10px 4px;list-style:none;color:var(--amber)}details.adv>summary::-webkit-details-marker{display:none}
+.banner-bad{background:var(--warnbg);color:var(--red);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:500}
+.cards.dim .money{opacity:.45}
+.card{border:0}.cards{gap:10px}
+#hud .btn{background:#ffffffe6;color:var(--ink)}#hud .btn.on{background:#fff;color:var(--amber);font-weight:700;outline:2px solid var(--amber);outline-offset:-2px}
+
+.sheet{position:fixed;inset:0;background:#0006;display:none;z-index:30;align-items:flex-end;justify-content:flex-end}
+.sheet.open{display:flex}
+.sbox{background:var(--panel);width:440px;max-width:100%;height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 30px #0003} /* taste-skill-ignore: dialog overlay */
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--panel2);font-size:16px}
+.sh button{border:0;background:none;font-size:20px;min-width:40px;min-height:40px;cursor:pointer;color:var(--mute)}
+#shBody{padding:14px 16px;overflow:auto;flex:1}
+.field{margin:0 0 12px}.field label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.field input,.field textarea{width:100%;font:15px "IBM Plex Sans",sans-serif;padding:10px 12px;border:1px solid #cdd2d6;border-radius:8px;background:#fff;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-height:44px}
+.dcard{background:var(--panel2);border-radius:10px;padding:12px;margin-bottom:10px}
+.dcard .t{display:flex;justify-content:space-between;gap:8px;align-items:center}.dcard .t b{font-size:15px}
+.dcard .m{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.dcard .actions .btn{flex:0 0 auto;min-height:36px;padding:6px 10px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}.pill.ok{background:var(--okbg);color:var(--green)}.pill.bad{background:var(--warnbg);color:var(--red)}.pill.base{background:#e3f1f4;color:var(--amber)}
+.kind{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:600;background:#e3f1f4;color:var(--amber);margin-right:4px}
+.chat .u{background:var(--amber);color:#fff;border-radius:12px;padding:9px 12px;margin:8px 0 8px 40px}
+.chat .a{background:var(--panel2);border-radius:12px;padding:9px 12px;margin:8px 40px 8px 0}
+.chat .a p{margin:0 0 6px}.chat .a ul{margin:4px 0;padding-left:18px}.chat .via{font-size:11px;color:var(--mute);margin-top:4px}
+.chg{background:#fff;border-radius:10px;padding:10px;margin-top:8px}.chg .btn{margin-top:6px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.ideas button{border:0;background:var(--panel2);border-radius:999px;padding:8px 12px;min-height:38px;cursor:pointer;text-align:left}
+@media (max-width:1100px){.menu .pop{position:fixed;top:56px;right:8px}}
+@media (max-width:700px){.sheet{align-items:flex-end}.sbox{width:100%;height:88vh;border-radius:14px 14px 0 0}}
+
+.laytog{display:none}
+@media (max-width:700px){.laytog{display:inline-block}#hud:not(.show) .opt{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Saoner 1.4-Acre Layout Studio <span style="color:var(--amber)">v2.1</span></h1>
-  <span class="sub">Saoner, Nagpur district · concept layout for discussion · build 2026-12-16</span>
+  <h1>Saoner Layout Studio <span style="color:var(--amber)">v3</span></h1>
+  <span class="sub">Saoner, Nagpur district · concept layout for discussion · build 2026-12-17</span>
   <span class="sp"></span>
-  <button class="btn" onclick="resetAll()">Reset all</button>
-  <button class="btn" onclick="toggleModal(true)">How to use</button>
-  <button class="btn" onclick="shareLink()">Copy share link</button>
-  <button class="btn" onclick="downloadDXF()">Export DXF</button>
-  <button class="btn" onclick="downloadCSV()">Plots CSV</button>
-  <button class="btn" onclick="downloadPNG()">PNG</button>
-  <button class="btn" onclick="printPlan()">Print plan (A3)</button>
+  <button class="btn" id="bundo" onclick="undo()" title="Undo" aria-label="Undo">↶ Undo</button>
+  <button class="btn" id="bredo" onclick="redo()" title="Redo" aria-label="Redo">↷</button>
+  <button class="btn priv pri" onclick="openSave()">Save design</button>
+  <button class="btn priv" onclick="openAsk()">Ask AI</button>
+  <div class="menu" id="menu"><button class="btn" onclick="document.getElementById('menu').classList.toggle('open')">More ▾</button><div class="pop" onclick="document.getElementById('menu').classList.remove('open')">
+    <button onclick="toggleModal(true)">How to use</button>
+    <button onclick="shareLink()">Copy share link</button>
+    <button onclick="downloadDXF()">Export DXF (AutoCAD)</button>
+    <button onclick="downloadCSV()">Plots list (CSV)</button>
+    <button onclick="downloadPNG()">Picture (PNG)</button>
+    <button onclick="printPlan()">Print plan (A3)</button>
+    <button onclick="resetAll()">Reset everything</button>
+  </div></div>
 </header>
 <div id="app">
 <aside id="controls"></aside>
@@ -91,15 +146,16 @@ body.pub .priv{display:none}
   <div id="hud">
     <button class="btn" id="b3d" onclick="setMode('3d')">3D orbit</button>
     <button class="btn" id="b2d" onclick="setMode('2d')">2D CAD plan</button>
-    <button class="btn" id="bgate" onclick="gatePOV()">Gate view</button>
-    <button class="btn" id="bsat" onclick="tog('sat')">Satellite</button>
-    <button class="btn" id="bhomes" onclick="tog('homes')">Future homes</button>
-    <button class="btn" id="bch" onclick="tog('ch')">Chainage</button>
-    <button class="btn" id="bctx" onclick="tog('ctx')">Context</button>
-    <button class="btn" id="bdims" onclick="tog('dims')">Dimensions</button>
-    <button class="btn" id="bvas" onclick="tog('vas')">Vaastu</button>
-    <button class="btn priv" id="bcmt" onclick="armComment()" style="border-color:var(--amber)">+ Comment</button>
-    <button class="btn" id="bunit" onclick="units = units === 'm' ? 'ft' : 'm'; renderTab(); draw();">m / ft</button>
+    <button class="btn opt" id="bgate" onclick="gatePOV()">Gate view</button>
+    <button class="btn opt" id="bsat" onclick="tog('sat')">Satellite</button>
+    <button class="btn opt" id="bhomes" onclick="tog('homes')">Future homes</button>
+    <button class="btn opt" id="bch" onclick="tog('ch')">Chainage</button>
+    <button class="btn opt" id="bctx" onclick="tog('ctx')">Context</button>
+    <button class="btn opt" id="bdims" onclick="tog('dims')">Dimensions</button>
+    <button class="btn opt" id="bvas" onclick="tog('vas')">Vaastu</button>
+    <button class="btn priv pri" id="bcmt" onclick="openNote()">+ Note</button>
+    <button class="btn laytog" onclick="document.getElementById('hud').classList.toggle('show')">Layers ▾</button>
+    <button class="btn opt" id="bunit" onclick="units = units === 'm' ? 'ft' : 'm'; renderTab(); draw();">m / ft</button>
   </div>
   <div id="warn"></div>
   <div id="hud2"></div>
@@ -111,6 +167,7 @@ body.pub .priv{display:none}
   <div class="tabc" id="tabc"></div>
 </div>
 </div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sbox" role="dialog" aria-modal="true"><div class="sh"><b id="shTitle"></b><button onclick="closeSheet()" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div id="shBody"></div></div></div>
 <div id="modal" onclick="if(event.target===this)toggleModal(false)"><div class="box">
 <h3 style="margin-top:0">How to use this studio</h3>
 <ol>
@@ -766,7 +823,33 @@ body.pub .priv{display:none}
     });
   }
 
-  return { SQFT, DEFAULTS, RATE_DEFAULTS, FIN_DEFAULTS, PRESETS, PADAS, PADA_VERDICT, layout, boq, proforma, dxf, chainages, vaastu, compare, unitPrice, area, centroid, bearing, inPoly, card8 };
+
+  // ---------- rule check (one source for the rule bar, Summary, Options, designs, assistant)
+  function ruleCheck(L) {
+    const p = L.params, oi = L.osInfo || {}, sale = L.plots.filter(q => q.type !== 'utility');
+    const small = sale.filter(q => q.area < 80 - 1e-6 || (q.frontM || 0) < 6 - 1e-6);
+    const odd = sale.filter(q => { const r = (q.depthM || 0) / Math.max(0.1, q.frontM || 0.1); return r < 1.4 || r > 2.6; });
+    const osOK = p.osMode === 'none' ? false : !!(oi.minDimOK && oi.ratioOK && oi.access);
+    return [
+      { id: 'roads', ok: p.roadW >= 9, title: 'Roads', clause: 'UDCPR Table 3A',
+        detail: p.roadW >= 9 ? `${p.roadW} m roads meet the 9 m minimum (12 m if the access lane turns out to be private).` : `${p.roadW} m roads are not allowed. Layout roads must be at least 9 m (6 m only for EWS plots of 100 m² or less).` },
+      { id: 'park', ok: osOK, title: 'Park', clause: 'UDCPR 3.4.6 / 3.4.8',
+        detail: osOK ? `The park is ${(oi.width || 0).toFixed(1)} × ${(oi.length || 0).toFixed(1)} m with road frontage: passes.` : `The park must be at least 10 m wide, no longer than 2.5 × its width (if under 20 m wide), and face a road. Now: ${(oi.width || 0).toFixed(1)} × ${(oi.length || 0).toFixed(1)} m${oi.access ? '' : ', no road frontage'}.` },
+      { id: 'plotMin', ok: small.length === 0, title: 'Plot size', clause: 'UDCPR Table 6-D',
+        detail: small.length ? `${small.length} plot(s) are under 80 m² or narrower than 6 m: ${small.slice(0, 6).map(q => q.id).join(', ')}.` : 'Every plot is at least 80 m² and 6 m wide.' },
+      { id: 'ratio', ok: odd.length ? null : true, title: 'Plot shape', clause: 'UDCPR 3.7 note (i), advisory',
+        detail: odd.length ? `${odd.length} plot(s) are outside the preferred width:depth of 1:1.5–1:2.5 (allowed, "as far as possible"): ${odd.slice(0, 6).map(q => q.id).join(', ')}.` : 'All plots are in the preferred 1:1.5–1:2.5 width:depth range.' },
+      { id: 'access', ok: null, title: 'Access lane', clause: 'UDCPR 3.2.1–3.2.2, 3.3.2',
+        detail: 'Unknown until the lane past SBI is confirmed as a public street. If it is private, roads must be 12 m and the lane itself 9 m wide.' }
+    ];
+  }
+  function summarise(L, F, V) {
+    const rc = ruleCheck(L), S = L.stats;
+    return { plots: S.plotCount, avgSqft: Math.round(S.avgPlotSqft), salePct: +S.salePct.toFixed(1), roadPct: +S.roadPct.toFixed(1),
+      postTax: F ? Math.round(F.postTax) : null, irr: F && F.irrAnnual !== null ? Math.round(F.irrAnnual) : null, vaastu: V ? Math.round(V.avgPlot) : null,
+      rulesOK: rc.every(r => r.ok !== false), failing: rc.filter(r => r.ok === false).map(r => r.id) };
+  }
+  return { SQFT, DEFAULTS, RATE_DEFAULTS, FIN_DEFAULTS, PRESETS, PADAS, PADA_VERDICT, layout, boq, proforma, dxf, chainages, vaastu, compare, ruleCheck, summarise, unitPrice, area, centroid, bearing, inPoly, card8 };
 });
 
 </script>
@@ -872,7 +955,7 @@ let VA = null;
 // ---------- controls
 const CTL = [
   ['Change the plan: road width and plot size', [
-    ['prm', 'roadW', 'Road width (9 m is the legal minimum)', 6, 12, 0.5, 'm'],
+    ['prm', 'roadW', 'Road width (min. 9 m)', 6, 12, 0.5, 'm'],
     ['prm', 'cwW', 'Concrete part of the road', 3.5, 7.5, 0.25, 'm'],
     ['prm', 'midDepth', 'Plot depth (middle rows)', 10, 22, 0.5, 'm'],
     ['prm', 'frontage', 'Plot width (road frontage)', 6, 15, 0.5, 'm'],
@@ -895,26 +978,40 @@ const CTL = [
     ['fin', 'parkPrem', 'Park-facing premium', 0, 10, 1, '%'],
     ['fin', 'vastuPrem', 'East/North-facing premium', 0, 10, 1, '%']]]
 ];
+const QUICK = ['roadW', 'frontage', 'midDepth'];
+const QSEG = [['scheme', 'Road pattern', [['twin', 'Two roads'], ['spine', 'One centre road']]], ['osMode', 'Park position', [['NE', 'North-east'], ['W', 'West']]]];
+function ctlHTML(o, k, lab, mn, mx, st, u) {
+  if (mn === 'sel') return `<div class="ctl"><label><span>${lab}</span></label><select class="psel" data-o="${o}" data-k="${k}">${mx.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>`;
+  if (mn === 'bool') return `<div class="ctl"><label><span>${lab}</span><input type="checkbox" data-o="${o}" data-k="${k}"></label></div>`;
+  return `<div class="ctl"><label><span>${lab}</span><b id="v_${k}"></b></label><input type="range" min="${mn}" max="${mx}" step="${st}" data-o="${o}" data-k="${k}" data-u="${u}" aria-label="${lab}"></div>`;
+}
 function buildControls() {
-  const el = document.getElementById('controls'); let h = `<button class="btn mobtog" onclick="document.getElementById('controls').classList.toggle('open')">Change roads and plot sizes ▾</button>`;
+  const el = document.getElementById('controls'), all = CTL.flatMap(([g, list]) => list.map(c => [g, ...c]));
+  let h = `<div class="quick"><h3>Change the plan</h3>`;
+  for (const [k, lab, opts] of QSEG) h += `<div class="ctl"><label><span>${lab}</span></label><div class="seg" data-seg="${k}">${opts.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+  for (const k of QUICK) { const c = all.find(x => x[2] === k); h += ctlHTML(c[1], c[2], c[3], c[4], c[5], c[6], c[7]); }
+  h += `<div class="rules" id="rulebar" aria-label="Rule checks"></div><div id="ruledetail"></div><div class="delta" id="delta"></div>`;
+  if (PRIV) h += `<div class="actions" style="margin-top:10px"><button class="btn pri" onclick="openSave()">Save design</button><button class="btn" onclick="openAsk()">Ask AI</button><button class="btn" onclick="openNote()">+ Note</button></div>`;
+  h += `</div>`;
+  h += `<details class="adv" id="adv"><summary>More settings ▾</summary>`;
   for (const [g, list] of CTL.filter(c => !(PUB && c[0] === 'Market'))) {
-    h += `<div class="grp"><h3>${g}</h3>`;
-    for (const [o, k, lab, mn, mx, st, u] of list) {
-      if (mn === 'sel') h += `<div class="ctl"><label><span>${lab}</span></label><select class="psel" data-o="${o}" data-k="${k}">${mx.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>`;
-      else if (mn === 'bool') h += `<div class="ctl"><label><span>${lab}</span><input type="checkbox" data-o="${o}" data-k="${k}"></label></div>`;
-      else h += `<div class="ctl"><label><span>${lab}</span><b id="v_${k}"></b></label><input type="range" min="${mn}" max="${mx}" step="${st}" data-o="${o}" data-k="${k}" data-u="${u}"></div>`;
-    }
-    h += '</div>';
+    const rest = list.filter(c => !QUICK.includes(c[1]) && !QSEG.some(q => q[0] === c[1]));
+    if (!rest.length) continue;
+    h += `<div class="grp"><h3>${g === 'Change the plan: road width and plot size' ? 'Roads, park & villas' : g}</h3>` + rest.map(c => ctlHTML(...c)).join('') + '</div>';
   }
   h += `<div class="grp"><h3>Boundary wall</h3><div class="ctl"><select id="wallMode"><option value="repair">Existing wall - repair & coping</option><option value="new">New 230 mm brick wall</option></select></div></div>`;
-  if (!PUB) h += `<div class="grp"><h3>Status</h3><div class="note" style="font-size:12px">Boundary traced by Aranya on Google Maps: 5,618 m² measured vs 5,657.82 m² on the deed (0.7% short). ${SITE.deed.land_cost_inr ? 'Land cost ' + cr(SITE.deed.land_cost_inr) + '. ' : ''}The only access seen is the lane from Saoner Rd behind SBI.</div></div>`;
-  el.innerHTML = h; el.classList.add('open');
+  if (!PUB) h += `<div class="grp"><h3>Status</h3><div class="note" style="font-size:13px">Boundary traced by Aranya on Google Maps: 5,618 m² measured vs 5,657.82 m² on the deed (0.7% short). ${SITE.deed.land_cost_inr ? 'Land cost ' + cr(SITE.deed.land_cost_inr) + '. ' : ''}The only access seen is the lane from Saoner Rd behind SBI.</div></div>`;
+  h += `</details>`;
+  el.innerHTML = h;
+  const adv = document.getElementById('adv'); try { adv.open = localStorage.getItem('st_adv') === '1'; } catch (e) { }
+  adv.addEventListener('toggle', () => { try { localStorage.setItem('st_adv', adv.open ? '1' : '0'); } catch (e) { } });
   el.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => {
     const o = inp.dataset.o === 'prm' ? prm : fin, k = inp.dataset.k;
     o[k] = inp.type === 'checkbox' ? inp.checked : parseFloat(inp.value); recalc();
   }));
   document.getElementById('wallMode').addEventListener('change', e => { prm.wallMode = e.target.value; recalc(); });
   el.querySelectorAll('select.psel').forEach(sl => sl.addEventListener('change', () => { (sl.dataset.o === 'prm' ? prm : fin)[sl.dataset.k] = sl.value; recalc(); fitView(); draw(); }));
+  el.querySelectorAll('.seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.onclick = () => { prm[sg.dataset.seg] = b.dataset.v; recalc(); fitView(); draw(); }));
 }
 function syncControls() {
   document.querySelectorAll('#controls input').forEach(inp => {
@@ -923,14 +1020,49 @@ function syncControls() {
   });
   document.getElementById('wallMode').value = prm.wallMode;
   document.querySelectorAll('#controls select.psel').forEach(sl => sl.value = (sl.dataset.o === 'prm' ? prm : fin)[sl.dataset.k]);
+  document.querySelectorAll('#controls .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', prm[sg.dataset.seg] === b.dataset.v)));
 }
+// ---------- rule bar, difference vs baseline
+let RC = [], ruleOpen = null;
+function renderRules() {
+  RC = E.ruleCheck(L);
+  const cls = r => r.ok === true ? 'ok' : r.ok === false ? 'bad' : 'unk', ic = r => r.ok === true ? 'OK' : r.ok === false ? 'fails' : 'unknown';
+  document.getElementById('rulebar').innerHTML = RC.map(r => `<button type="button" class="chip ${cls(r)}" data-r="${r.id}" aria-expanded="${ruleOpen === r.id}">${r.title} ${ic(r)}</button>`).join('');
+  document.querySelectorAll('#rulebar .chip').forEach(b => b.onclick = () => { ruleOpen = ruleOpen === b.dataset.r ? null : b.dataset.r; renderRules(); });
+  const d = document.getElementById('ruledetail'), r = RC.find(x => x.id === ruleOpen);
+  d.style.display = r ? 'block' : 'none'; if (r) d.innerHTML = `<b>${r.title}</b> (${r.clause}): ${r.detail}`;
+}
+const rulesOK = () => RC.every(r => r.ok !== false);
+let BASE = null, baseKey = '';
+function baseline() {
+  const bd = (typeof DESIGNS !== 'undefined' ? DESIGNS : []).find(d => d.baseline);
+  const sp = bd ? { ...E.DEFAULTS, ...(bd.settings.p || {}) } : { ...E.DEFAULTS, ...E.PRESETS.find(x => x.id === 'A').p };
+  const key = JSON.stringify([sp, rates, fin]);
+  if (key !== baseKey) { const L2 = E.layout(SITE, sp), B2 = E.boq(L2, rates), F2 = E.proforma(L2, B2, fin); BASE = { name: bd ? bd.name : 'Option A', s: E.summarise(L2, F2, E.vaastu(L2)) }; baseKey = key; }
+  return BASE;
+}
+function renderDelta() {
+  const b = baseline(), cur = E.summarise(L, F, VA), dp = cur.plots - b.s.plots, dm = (cur.postTax - b.s.postTax) / 1e7, dz = cur.avgSqft - b.s.avgSqft;
+  if (dp === 0 && dz === 0 && Math.abs(dm) < 0.005) { document.getElementById('delta').innerHTML = `Same as ${esc(b.name)}${rulesOK() ? '' : ' · <b class="dn">breaks rules</b>'}`; return; }
+  const sg = (v, t) => v === 0 ? `<b>${t}</b>` : `<b class="${v > 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${t}</b>`;
+  document.getElementById('delta').innerHTML = `Compared with ${esc(b.name)}: ${sg(dp, dp + ' plots')}, ${sg(dz, f0(dz) + ' sqft each')}${PUB ? '' : ', ' + sg(dm, dm.toFixed(2) + ' Cr profit')}${rulesOK() ? '' : ' · <b class="dn">breaks rules</b>'}`;
+}
+// ---------- undo / redo
+let HIST = [], HI = -1, restoring = false, histT = null;
+const snap = () => JSON.stringify({ p: prm, r: rates, f: fin });
+function pushHist() { const sn = snap(); if (HIST[HI] === sn) return; HIST = HIST.slice(0, HI + 1); HIST.push(sn); if (HIST.length > 50) HIST.shift(); HI = HIST.length - 1; updUndo(); }
+function schedHist() { clearTimeout(histT); histT = setTimeout(pushHist, 600); }
+function restoreSnap(sn) { const o = JSON.parse(sn); prm = o.p; rates = o.r; fin = o.f; restoring = true; recalc(); restoring = false; fitView(); draw(); updUndo(); }
+function undo() { clearTimeout(histT); pushHist(); if (HI > 0) { HI--; restoreSnap(HIST[HI]); flash('Undone'); } }
+function redo() { if (HI < HIST.length - 1) { HI++; restoreSnap(HIST[HI]); flash('Redone'); } }
+function updUndo() { const u = document.getElementById('bundo'), r = document.getElementById('bredo'); if (u) u.disabled = HI <= 0; if (r) r.disabled = HI >= HIST.length - 1; }
 
 // ---------- state
 function resetAll() { prm = { ...E.DEFAULTS }; rates = { ...E.RATE_DEFAULTS }; fin = { ...E.FIN_DEFAULTS }; recalc(); fitView(); }
 function recalc() {
   L = E.layout(SITE, prm); B = E.boq(L, rates); F = E.proforma(L, B, fin); VA = E.vaastu(L); OPTS = null;
-  syncControls(); renderTab(); draw();
-  document.getElementById('warn').innerHTML = L.warn.map(w => `<div>⚠ ${w}</div>`).join('') + (F.unsold && !PUB ? `<div>⚠ ${F.unsold} plots unsold within 48 months at this sales speed.</div>` : '');
+  syncControls(); renderRules(); renderDelta(); renderTab(); draw(); if (!restoring) schedHist();
+  document.getElementById('warn').innerHTML = L.warn.map(w => `<div><b>Warning:</b> ${w}</div>`).join('') + (F.unsold && !PUB ? `<div><b>Warning:</b> ${F.unsold} plots unsold within 48 months at this sales speed.</div>` : '');
 }
 function diff(o, d) { const r = {}; for (const k in o) if (o[k] !== d[k]) r[k] = o[k]; return r; }
 function shareLink() {
@@ -965,44 +1097,148 @@ function toggleModal(on) { document.getElementById('modal').style.display = on ?
 
 // ---------- comments (private suite only; stored in D1 via /api/comments)
 let CMTS = [], cmtArm = false;
-const LAYOUT_VER = 'v2.1-2026-12-16';
+const LAYOUT_VER = 'v2.1-2026-12-17';
 async function loadComments() { if (!PRIV) return; try { const r = await fetch('/api/comments?project=saoner', { credentials: 'same-origin' }); if (r.ok) { CMTS = (await r.json()).comments || []; draw(); if (tab === 'cmt') renderTab(); } } catch (e) { } }
 function armComment() { if (view.mode !== '2d') setMode('2d'); cmtArm = !cmtArm; document.getElementById('cmtbar').style.display = cmtArm ? 'block' : 'none'; document.getElementById('bcmt').classList.toggle('on', cmtArm); }
 async function placeComment(p) {
   cmtArm = false; document.getElementById('cmtbar').style.display = 'none'; document.getElementById('bcmt').classList.remove('on');
   const near = L.plots.find(q => E.inPoly(p, q.poly)), ref = near ? near.id : (L.roads.find(r => E.inPoly(p, r.poly)) || {}).name || 'site';
-  const text = prompt('Your comment about ' + ref + ' (for example: "shift this road 1 m north")');
+  const pend = pendingNote; pendingNote = null;
+  const text = pend ? pend.text : prompt('Your comment about ' + ref + ' (for example: "shift this road 1 m north")');
   if (!text || !text.trim()) return;
-  const body = { project: 'saoner', x: +p[0].toFixed(2), y: +p[1].toFixed(2), ref, text: text.trim(), version: LAYOUT_VER, settings: location.hash || '' };
-  try { const r = await fetch('/api/comments', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw new Error(await r.text()); flash('Comment saved. Aranya has been notified.'); loadComments(); }
+  const body = { project: 'saoner', x: +p[0].toFixed(2), y: +p[1].toFixed(2), ref, text: text.trim(), version: LAYOUT_VER, settings: settingsStr(), kind: pend ? pend.kind : 'comment' };
+  try { const r = await fetch('/api/comments', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw new Error(await r.text()); flash((pend && pend.kind === 'idea' ? 'Idea' : 'Note') + ' saved on ' + ref + '.'); loadComments(); }
   catch (e) { alert('Could not save the comment: ' + e.message); }
 }
 async function setCmtStatus(id, status) { const note = status === 'rejected' ? prompt('Reason?') || '' : ''; await fetch('/api/comments', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, status, note }) }); loadComments(); }
 const CCOL = { open: '#ff9f1c', accepted: '#4aa3ff', done: '#3fae5a', rejected: '#8b949e' };
-function drawPins() { if (!PRIV || view.mode !== '2d') return; CMTS.forEach((c, i) => { const q = W2([c.x, c.y]); cx.beginPath(); cx.arc(q[0], q[1] - 12, 9, 0, 7); cx.moveTo(q[0] - 5, q[1] - 6); cx.lineTo(q[0], q[1]); cx.lineTo(q[0] + 5, q[1] - 6); cx.fillStyle = CCOL[c.status] || '#ff9f1c'; cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 1; cx.stroke(); cx.fillStyle = '#000'; cx.font = '700 10px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(c.n || i + 1), q[0], q[1] - 12); }); }
+function drawPins() { if (!PRIV || view.mode !== '2d') return; CMTS.forEach((c, i) => { if (c.ref === 'general') return; const q = W2([c.x, c.y]); cx.beginPath(); cx.arc(q[0], q[1] - 12, 9, 0, 7); cx.moveTo(q[0] - 5, q[1] - 6); cx.lineTo(q[0], q[1]); cx.lineTo(q[0] + 5, q[1] - 6); cx.fillStyle = CCOL[c.status] || '#ff9f1c'; cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 1; cx.stroke(); cx.fillStyle = '#000'; cx.font = '700 10px system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(c.n || i + 1), q[0], q[1] - 12); }); }
 function cmtHTML() {
-  let h = `<p style="font-size:13px">Tap <b>+ Comment</b> on the plan, then tap the spot you mean and type your note. Aranya gets a message and makes the change; the pin turns green when it's done.</p>`;
+  let h = `<p style="font-size:14px">Tap <b>+ Note</b> to write or speak a comment, an idea or a question. Pin it on the plan or keep it general. Every note remembers the exact layout you were looking at. Aranya gets it in the morning message; the pin turns green when it's done.</p><div class="actions" style="margin-bottom:10px"><button class="btn pri" onclick="openNote()">+ Note</button></div>`;
   h += `<p style="font-size:12px;color:var(--mute)">Pins: <span style="color:${CCOL.open}">● open</span> · <span style="color:${CCOL.accepted}">● accepted</span> · <span style="color:${CCOL.done}">● done</span> · <span style="color:${CCOL.rejected}">● not done</span></p>`;
   if (!CMTS.length) return h + '<p class="note">No comments yet.</p>';
-  h += '<table><tr><th>#</th><th>Comment</th><th>Status</th></tr>' + CMTS.map(c => `<tr><td>${c.n}</td><td><b>${esc(c.ref)}</b>: ${esc(c.text)}<br><span style="color:var(--mute);font-size:11px">${esc((c.author || '').split('@')[0])} · ${(c.created || '').slice(0, 16).replace('T', ' ')} · layout ${esc(c.version || '')}${c.note ? ' · ' + esc(c.note) : ''}</span></td><td style="color:${CCOL[c.status]}">${c.status}${c.status === 'open' ? `<br><button class="btn" onclick="setCmtStatus(${c.id},'accepted')">Accept</button>` : ''}${c.status !== 'done' ? `<br><button class="btn" onclick="setCmtStatus(${c.id},'done')">Done</button>` : ''}</td></tr>`).join('') + '</table>';
+  h += '<table><tr><th>#</th><th>Comment</th><th>Status</th></tr>' + CMTS.map(c => `<tr><td>${c.n}</td><td><span class="kind">${esc(c.kind || 'comment')}</span><b>${c.ref === 'general' ? 'General' : esc(c.ref)}</b>: ${esc(c.text)}${c.settings && c.settings.length > 2 ? ` <button class="btn" style="min-height:28px;padding:2px 8px" onclick="loadNoteLayout(${c.id})">See its layout</button>` : ''}<br><span style="color:var(--mute);font-size:11px">${esc((c.author || '').split('@')[0])} · ${(c.created || '').slice(0, 16).replace('T', ' ')} · layout ${esc(c.version || '')}${c.note ? ' · ' + esc(c.note) : ''}</span></td><td style="color:${CCOL[c.status]}">${c.status}${c.status === 'open' ? `<br><button class="btn" onclick="setCmtStatus(${c.id},'accepted')">Accept</button>` : ''}${c.status !== 'done' ? `<br><button class="btn" onclick="setCmtStatus(${c.id},'done')">Done</button>` : ''}</td></tr>`).join('') + '</table>';
   return h;
 }
 function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+
+// ---------- v3: sheet, designs, notes + voice, studio assistant (private suite only)
+function openSheet(title, html) { document.getElementById('shTitle').textContent = title; document.getElementById('shBody').innerHTML = html; document.getElementById('sheet').classList.add('open'); }
+function closeSheet() { document.getElementById('sheet').classList.remove('open'); try { REC && REC.stop(); } catch (e) { } }
+function settingsObj() { return { p: diff(prm, E.DEFAULTS), r: diff(rates, E.RATE_DEFAULTS), f: diff(fin, E.FIN_DEFAULTS) }; }
+function settingsStr() { return JSON.stringify(settingsObj()); }
+function applySettings(o) { prm = { ...E.DEFAULTS, ...(o.p || {}) }; rates = { ...E.RATE_DEFAULTS, ...(o.r || {}) }; fin = { ...E.FIN_DEFAULTS, ...(o.f || {}) }; recalc(); fitView(); draw(); }
+const sumLine = sm => `${sm.plots} plots · ${f0(sm.avgSqft)} sqft avg${PUB || sm.postTax == null ? '' : ' · ' + cr(sm.postTax) + ' profit'} · <span class="pill ${sm.rulesOK ? 'ok' : 'bad'}">${sm.rulesOK ? 'rules pass' : 'breaks rules'}</span>`;
+async function api(path, method, body) { const r = await fetch(path, { method, headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: body ? JSON.stringify(body) : undefined }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status)); return d; }
+
+// designs
+let DESIGNS = [], CMP = new Set();
+async function loadDesigns() { if (!PRIV) return; try { DESIGNS = (await api('/api/designs?project=saoner', 'GET')).designs || []; baseKey = ''; renderDelta(); if (tab === 'des') renderTab(); } catch (e) { } }
+function openSave() {
+  const sm = E.summarise(L, F, VA), d = new Date();
+  openSheet('Save this design', `<p style="margin-top:0">${sumLine(sm)}</p><div class="field"><label for="dname">Name</label><input id="dname" maxlength="60" value="Design ${d.getDate()}/${d.getMonth() + 1} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0') /* clock time */}"></div><div class="actions"><button class="btn pri" id="dsave">Save</button></div><p style="font-size:13px;color:var(--mute)">Everyone in Land Desk can see and load saved designs.</p>`);
+  const inp = document.getElementById('dname'); inp.focus(); inp.select();
+  document.getElementById('dsave').onclick = async () => { const name = inp.value.trim(); if (!name) return inp.focus(); try { await api('/api/designs', 'POST', { project: 'saoner', name, settings: settingsObj(), summary: sm }); closeSheet(); flash('Saved: ' + name); await loadDesigns(); tab = 'des'; buildTabs(); renderTab(); } catch (e) { alert("Couldn't save. Check the internet. (" + e.message + ')'); } };
+}
+function desHTML() {
+  let h = `<div class="actions" style="margin-bottom:10px"><button class="btn pri" onclick="openSave()">Save current design</button></div>`;
+  if (!DESIGNS.length) return h + `<p class="note">No saved designs yet. Change the plan with the controls, then tap <b>Save design</b>. Tick two or three saved designs to compare them side by side.</p>`;
+  h += DESIGNS.map(d => { const sm = d.summary || {}; return `<div class="dcard"><div class="t"><b>${esc(d.name)}</b><label style="font-size:13px;white-space:nowrap"><input type="checkbox" data-cmp="${d.id}" ${CMP.has(d.id) ? 'checked' : ''}> compare</label></div>
+    <div class="m">${d.baseline ? '<span class="pill base">baseline</span> ' : ''}${sm.plots != null ? sumLine(sm) : ''}<br>${esc((d.author || '').split('@')[0])} · ${(d.created || '').slice(0, 10)}</div>
+    <div class="actions"><button class="btn pri" data-load="${d.id}">Load</button><button class="btn" data-ren="${d.id}">Rename</button>${d.baseline ? '' : `<button class="btn" data-base="${d.id}">Make baseline</button>`}<button class="btn" data-arch="${d.id}">Remove</button></div></div>`; }).join('');
+  const sel = DESIGNS.filter(d => CMP.has(d.id));
+  if (sel.length >= 2) {
+    const rows = [['Plots', 'plots', 1, v => v], ['Avg plot (sqft)', 'avgSqft', 1, f0], ['Saleable %', 'salePct', 1, v => v + '%'], ['Roads %', 'roadPct', -1, v => v + '%'], ['Profit after tax', 'postTax', 1, cr], ['IRR', 'irr', 1, v => v == null ? '-' : v + '%'], ['Vaastu (avg plot)', 'vaastu', 1, v => v]];
+    h += `<h4>Side by side</h4><table><tr><th></th>${sel.map(d => `<th>${esc(d.name)}</th>`).join('')}</tr>` + rows.map(([n, k, dir, fm]) => { const vs = sel.map(d => (d.summary || {})[k]), best = dir > 0 ? Math.max(...vs.filter(v => v != null)) : Math.min(...vs.filter(v => v != null)); return `<tr><td>${n}</td>${vs.map(v => `<td class="n" style="${v === best && sel.length > 1 ? 'color:var(--green);font-weight:700' : ''}">${v == null ? '-' : fm(v)}</td>`).join('')}</tr>`; }).join('') + `<tr><td>Rules</td>${sel.map(d => `<td><span class="pill ${(d.summary || {}).rulesOK ? 'ok' : 'bad'}">${(d.summary || {}).rulesOK ? 'pass' : 'fails: ' + ((d.summary || {}).failing || []).join(', ')}</span></td>`).join('')}</tr></table><p style="font-size:12px;color:var(--mute)">Profit figures use the rates and prices saved with each design. Green = best in the row.</p>`;
+  } else h += `<p style="font-size:13px;color:var(--mute)">Tick "compare" on two or three designs to see them side by side.</p>`;
+  return h;
+}
+function wireDes(el) {
+  el.querySelectorAll('[data-cmp]').forEach(c => c.onchange = () => { const id = +c.dataset.cmp; c.checked ? CMP.add(id) : CMP.delete(id); if (CMP.size > 3) { CMP.delete([...CMP][0]); } renderTab(); });
+  el.querySelectorAll('[data-load]').forEach(b => b.onclick = () => { const d = DESIGNS.find(x => x.id === +b.dataset.load); applySettings(d.settings); flash('Loaded: ' + d.name + '. Undo goes back.'); });
+  el.querySelectorAll('[data-ren]').forEach(b => b.onclick = async () => { const d = DESIGNS.find(x => x.id === +b.dataset.ren), n = prompt('New name', d.name); if (!n || !n.trim()) return; try { await api('/api/designs', 'PATCH', { id: d.id, name: n.trim() }); loadDesigns(); } catch (e) { alert(e.message); } });
+  el.querySelectorAll('[data-base]').forEach(b => b.onclick = async () => { try { await api('/api/designs', 'PATCH', { id: +b.dataset.base, baseline: true }); flash('Baseline changed'); loadDesigns(); } catch (e) { alert(e.message); } });
+  el.querySelectorAll('[data-arch]').forEach(b => b.onclick = async () => { const d = DESIGNS.find(x => x.id === +b.dataset.arch); if (!confirm('Remove "' + d.name + '" from the list?')) return; try { await api('/api/designs', 'PATCH', { id: d.id, archived: true }); CMP.delete(d.id); loadDesigns(); } catch (e) { alert(e.message); } });
+}
+
+// notes + voice
+let pendingNote = null, REC = null, noteKind = 'comment', noteLang = 'hi-IN';
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+function openNote() {
+  const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${v === cur ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  openSheet('New note', `<div class="field"><label>What kind?</label>${seg('nkind', [['comment', 'Comment'], ['idea', 'Idea'], ['question', 'Question']], noteKind)}</div>
+    <div class="field"><label for="ntext">Your note</label><textarea id="ntext" placeholder="For example: move the park to the west side, near the trees"></textarea></div>
+    ${SRC ? `<div class="field"><label>Speak instead of typing</label>${seg('nlang', [['hi-IN', 'हिन्दी'], ['en-IN', 'English'], ['mr-IN', 'मराठी']], noteLang)}<div class="actions"><button class="btn" id="nmic">Start speaking</button></div></div>` : ''}
+    <div class="actions"><button class="btn pri" id="npin">Pin it on the plan</button><button class="btn" id="ngen">Save as general note</button></div>
+    <p style="font-size:13px;color:var(--mute)">The note keeps the exact layout you are looking at now.</p>`);
+  const wireSeg = (id, set) => document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = () => { set(b.dataset.v); document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); });
+  wireSeg('nkind', v => noteKind = v); if (SRC) wireSeg('nlang', v => noteLang = v);
+  const ta = document.getElementById('ntext'), txt = () => ta.value.trim();
+  if (SRC) document.getElementById('nmic').onclick = () => {
+    const b = document.getElementById('nmic');
+    if (REC) { try { REC.stop(); } catch (e) { } return; }
+    REC = new SRC(); REC.lang = noteLang; REC.interimResults = false; REC.continuous = false;
+    REC.onresult = e => { const t = Array.from(e.results).map(r => r[0].transcript).join(' '); ta.value = (ta.value ? ta.value + ' ' : '') + t; };
+    REC.onerror = e => flash('Microphone: ' + e.error);
+    REC.onend = () => { REC = null; b.textContent = 'Start speaking'; b.classList.remove('on'); };
+    try { REC.start(); b.textContent = '■ Stop (listening…)'; b.classList.add('on'); } catch (e) { REC = null; flash('Microphone not available'); }
+  };
+  document.getElementById('npin').onclick = () => { if (!txt()) return ta.focus(); pendingNote = { kind: noteKind, text: txt() }; closeSheet(); cmtArm = false; armComment(); document.getElementById('cmtbar').textContent = 'Now tap the spot on the plan for this ' + noteKind + '…'; };
+  document.getElementById('ngen').onclick = async () => { if (!txt()) return ta.focus(); try { await api('/api/comments', 'POST', { project: 'saoner', general: true, kind: noteKind, text: txt(), version: LAYOUT_VER, settings: settingsStr() }); closeSheet(); flash((noteKind === 'idea' ? 'Idea' : 'Note') + ' saved'); loadComments(); } catch (e) { alert("Couldn't save. Check the internet. (" + e.message + ')'); } };
+  setTimeout(() => ta.focus(), 50);
+}
+function loadNoteLayout(id) { const c = CMTS.find(x => x.id === id); try { const raw = c.settings.startsWith('#') ? JSON.parse(atob(c.settings.split('s=')[1])) : JSON.parse(c.settings); applySettings(raw); flash('Showing the layout from note #' + c.n + '. Undo goes back.'); } catch (e) { flash('This note has no saved layout'); } }
+
+// studio assistant
+let ASKM = [], asking = false;
+const CSPEC = (() => { const o = {}; CTL.forEach(([g, list]) => list.forEach(([ob, k, lab, mn, mx, st]) => { if (ob !== 'prm') return; o[k] = mn === 'sel' ? { label: lab, options: mx.map(x => x[0]) } : mn === 'bool' ? null : { label: lab, min: mn, max: mx, step: st }; })); Object.keys(o).forEach(k => o[k] || delete o[k]); return o; })();
+function studioCtx() { const keys = Object.keys(CSPEC), cur = {}; keys.forEach(k => cur[k] = prm[k]); return { settings: cur, summary: E.summarise(L, F, VA), rules: RC.map(r => ({ id: r.id, ok: r.ok, detail: r.detail })), controls: CSPEC, baseline: baseline().name }; }
+function mdLite(t) { t = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); const out = []; let li = null; for (const line of t.split('\n')) { const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/); if (m) { (li = li || []).push('<li>' + m[1] + '</li>'); continue; } if (li) { out.push('<ul>' + li.join('') + '</ul>'); li = null; } if (line.trim()) out.push('<p>' + line.replace(/^#+\s*/, '') + '</p>'); } if (li) out.push('<ul>' + li.join('') + '</ul>'); return out.join(''); }
+function parseChange(text) {
+  const m = text.match(/```change\s*([\s\S]*?)```/); const clean = text.replace(/```change[\s\S]*?```/g, '').trim(); if (!m) return { clean, change: null };
+  let o; try { o = JSON.parse(m[1]); } catch (e) { return { clean, change: null }; }
+  const set = {}; for (const [k, v] of Object.entries(o.set || {})) { const sp = CSPEC[k]; if (!sp) continue; if (sp.options) { if (sp.options.includes(v)) set[k] = v; } else if (Number.isFinite(+v)) { const c = Math.min(sp.max, Math.max(sp.min, +v)); set[k] = Math.round(c / sp.step) * sp.step; set[k] = +set[k].toFixed(2); } }
+  for (const k of Object.keys(set)) if (set[k] === prm[k]) delete set[k];
+  if (!Object.keys(set).length) return { clean, change: null };
+  const P2 = { ...prm, ...set }, L2 = E.layout(SITE, P2), B2 = E.boq(L2, rates), F2 = E.proforma(L2, B2, fin);
+  return { clean, change: { set, why: String(o.why || '').slice(0, 200), preview: E.summarise(L2, F2, E.vaastu(L2)) } };
+}
+function askHTML() {
+  const ideas = ['Make the plots 8 m wide', 'Move the park to the west', 'What gives the most plots legally?', 'Why are 6 m roads not allowed?'];
+  const msgs = ASKM.map((m, i) => m.role === 'user' ? `<div class="u">${esc(m.content)}</div>` : `<div class="a">${m.err ? esc(m.content) : mdLite(m.content)}${m.change ? `<div class="chg"><b>Suggested change:</b> ${Object.entries(m.change.set).map(([k, v]) => `${esc(CSPEC[k].label)}: ${esc(String(prm[k]))} → <b>${esc(String(v))}</b>`).join('; ')}<br>${sumLine(m.change.preview)}${m.applied ? '<br><b>Applied.</b> Tap Undo to go back.' : (m.change.preview.rulesOK ? `<br><button class="btn pri" onclick="applyChange(${i})">Apply to the plan</button>` : `<br><b style="color:var(--red)">This would break the rules (not sanctionable).</b><br><button class="btn" onclick="applyChange(${i})">Try it anyway, to compare</button>`)}</div>` : ''}${m.model ? `<div class="via">${esc(m.model)}</div>` : ''}</div>`).join('');
+  return `<div class="chat" id="chatlog">${msgs || `<p style="margin-top:0">Ask about this layout, or tell me what to change. I'll show the effect first; nothing changes until you tap <b>Apply</b>.</p><div class="ideas">${ideas.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}${asking ? '<p style="color:var(--mute)">Thinking… (10–30 seconds)</p>' : ''}</div>
+    <div class="field" style="margin-top:10px"><textarea id="askq" placeholder="Type your question or idea…" style="min-height:70px"></textarea></div><div class="actions"><button class="btn pri" id="asks" ${asking ? 'disabled' : ''}>Ask</button>${ASKM.length ? '<button class="btn" id="askc">New chat</button>' : ''}</div>`;
+}
+function renderAsk() { document.getElementById('shBody').innerHTML = askHTML(); const q = document.getElementById('askq');
+  document.getElementById('asks').onclick = () => sendAsk(q.value); q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAsk(q.value); } };
+  const c = document.getElementById('askc'); if (c) c.onclick = () => { ASKM = []; renderAsk(); };
+  document.querySelectorAll('#chatlog .ideas button').forEach(b => b.onclick = () => sendAsk(b.dataset.q)); const sb = document.getElementById('shBody'); sb.scrollTop = sb.scrollHeight; }
+function openAsk() { openSheet('Ask AI about this layout', ''); renderAsk(); setTimeout(() => { const q = document.getElementById('askq'); q && q.focus(); }, 50); }
+async function sendAsk(text) {
+  text = (text || '').trim(); if (!text || asking) return; ASKM.push({ role: 'user', content: text }); asking = true; renderAsk();
+  try { const d = await api('/api/ask', 'POST', { page: 'studio', studio: studioCtx(), messages: ASKM.filter(m => !m.err).map(m => ({ role: m.role, content: m.raw || m.content })) });
+    const { clean, change } = parseChange(d.text || ''); ASKM.push({ role: 'assistant', content: clean || '(no answer)', raw: d.text, change, model: d.model }); }
+  catch (e) { ASKM.push({ role: 'assistant', content: 'Could not get an answer: ' + e.message + '. Try again in a minute.', err: true }); }
+  asking = false; if (document.getElementById('sheet').classList.contains('open')) renderAsk();
+}
+function applyChange(i) { const m = ASKM[i]; if (!m || !m.change) return; Object.assign(prm, m.change.set); recalc(); fitView(); draw(); m.applied = true; renderAsk(); flash('Applied. Tap Undo to go back.'); }
+
 // ---------- tabs
 const TABS = PUB ? [['sum', 'Summary'], ['plots', 'Plots'], ['vas', 'Vaastu'], ['eng', 'Rules & engineering'], ['evi', 'Evidence']]
-  : [['sum', 'Summary'], ['opt', 'Options'], ['plots', 'Plots'], ['vas', 'Vaastu'], ['boq', 'BOQ'], ['pf', 'Pro-forma'], ['eng', 'Engineering'], ['evi', 'Evidence']].concat(PRIV ? [['cmt', 'Comments']] : []);
+  : [['sum', 'Summary']].concat(PRIV ? [['des', 'Designs'], ['cmt', 'Notes']] : []).concat([['opt', 'Options'], ['plots', 'Plots'], ['vas', 'Vaastu'], ['boq', 'BOQ'], ['pf', 'Pro-forma'], ['eng', 'Engineering'], ['evi', 'Evidence']]);
 let tab = 'sum', OPTS = null;
 function buildTabs() { document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join(''); document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; buildTabs(); renderTab(); }); }
-function card(k, v, s, cls) { return `<div class="card"><div class="k">${k}</div><div class="v ${cls || ''}">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
+function card(k, v, s, cls) { return `<div class="card${/₹/.test(v) ? ' money' : ''}"><div class="k">${k}</div><div class="v ${cls || ''}">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
 function renderTab() {
   const el = document.getElementById('tabc'), S = L.stats; let h = '';
   if (tab === 'sum') {
-    h += `<div class="cards">
+    if (!rulesOK()) h += `<div class="banner-bad"><b>Not sanctionable as drawn.</b> Fails the rules on: ${RC.filter(r => r.ok === false).map(r => r.title.toLowerCase()).join(', ')}. The money figures below are for comparison only.</div>`;
+    h += `<div class="cards${rulesOK() ? '' : ' dim'}">
       ${card('Parcel (traced)', f0(S.parcelArea) + ' m²', f0(S.parcelArea * SQFT) + ' sqft · deed ' + f0(S.deedArea) + ' m²')}
       ${card('Saleable plots', S.plotCount + ' plots', f0(S.saleArea * SQFT) + ' sqft · ' + f1(S.salePct) + '% of land', 'a')}
       ${card('Internal roads', f1(S.roadPct) + '%', f0(S.roadArea) + ' m² · ' + f1(S.clLen) + ' m centreline')}
-      ${card('Park (open space)', f1(S.osPct) + '%', f0(S.osArea) + ' m² · ' + (L.osInfo && L.osInfo.width ? f1(L.osInfo.width) + ' × ' + f1(L.osInfo.length) + ' m · ' : '') + (L.osInfo && L.osInfo.minDimOK && L.osInfo.ratioOK && L.osInfo.access ? 'UDCPR ✓' : 'UDCPR ✗'), L.osInfo && L.osInfo.minDimOK && L.osInfo.ratioOK ? 'g' : 'r')}
+      ${card('Park (open space)', f1(S.osPct) + '%', f0(S.osArea) + ' m² · ' + (L.osInfo && L.osInfo.width ? f1(L.osInfo.width) + ' × ' + f1(L.osInfo.length) + ' m · ' : '') + (L.osInfo && L.osInfo.minDimOK && L.osInfo.ratioOK && L.osInfo.access ? 'UDCPR pass' : 'UDCPR fails'), L.osInfo && L.osInfo.minDimOK && L.osInfo.ratioOK ? 'g' : 'r')}
       ${PUB ? '' : card('Gross revenue', cr(F.revenue), 'avg ' + inr(F.revenue / Math.max(1, F.soldCount)) + ' per unit')}
       ${PUB ? '' : card('Total cost', cr(F.totalCost), 'land ' + cr(fin.land + fin.stampDuty) + ' + civil ' + cr(B.civilTotal + B.villaTotal))}
       ${PUB ? '' : card('Profit before tax', cr(F.preTax), f0(F.roiPre) + '% on peak capital', F.preTax > 0 ? 'g' : 'r')}
@@ -1010,8 +1246,6 @@ function renderTab() {
       ${PUB ? '' : card('Peak cash needed', cr(F.peakCapital), 'own funds, zero debt')}
       ${PUB ? card('Vaastu', VA.siteScore + '/100', 'site checks · ' + f0(VA.goodFacingShare * 100) + '% plots face E/N', 'g') : card('Timeline', F.horizon + ' months', 'land cost back by month ' + (F.landBackMonth ?? '-') + ' · cash breakeven month ' + (F.breakevenMonth ?? '-'))}
     </div>`;
-    h += `<div class="note red"><b>v2.1 (rule check).</b> The 10% open space is compulsory here (the land is ≥ 0.4 ha). But the old 6.7 m west strip failed UDCPR 3.4.6, which needs a minimum width of 10 m and a length no more than 2.5 × the width, so the park is now one compact block with road frontage. Roads must be at least 9 m wide; 6 m and 7.5 m are not allowed for plots this size. If the access lane is private, the roads need to be 12 m. See the ${PUB ? 'Rules' : 'Options and Engineering'} tabs.</div>`;
-    if (!PUB) h += `<div class="note"><b>What changed from v1.</b> The v1 model was a 100 × 56.6 m east-west rectangle with highway frontage and a south road. Aranya's trace shows a skewed quadrilateral, about 67 × 85 m, with its long side running north–south. It sits roughly 80 m <i>behind</i> Saoner Rd and is reached by a lane past SBI. No road is visible on the south side. That rules out the "high-street showroom" belt and the commercial revenue built on it. v2 is a residential plotted layout with one gate.</div>`;
     h += prm.scheme === 'spine'
       ? `<div class="note"><b>Layout logic (central spine).</b> A short gate road runs west from the east gate to one north–south spine road. Plots on its east side face west; plots on its west side face east and back onto the 10% open space along the wooded west edge. You get fewer, larger and deeper plots (about ${f0(S.avgPlotSqft)} sqft each), less road, and the centre of the site stays open as road. Long, narrow plots score lower on Vaastu, and big plots usually sell more slowly in Saoner.</div>`
       : `<div class="note"><b>Layout logic (twin cul-de-sacs).</b> The east gate opens onto an entry connector, which feeds two roads (A and B) running parallel to the north and south walls. Four rows of plots back onto each other between them, half facing north and half facing south. The 10% open space sits along the wooded west edge where both roads end. ${prm.utilMode === 'vaastu' ? 'The transformer pocket is at the SE (Agni) corner and the sump at the NE (Ishanya) corner.' : ''}</div>`;
@@ -1022,7 +1256,7 @@ function renderTab() {
     const u = units === 'm' ? 'm' : 'ft';
     h += `<p style="color:var(--mute);font-size:12px;margin:0 0 6px">Lengths in ${u} (use the m / ft button on the plan to switch). Front = side on the road; Rear = opposite side; Sides = the two side boundaries.</p>`;
     h += `<table><tr><th>Plot</th><th class="n">sqft</th><th class="n">m²</th><th class="n">Front</th><th class="n">Rear</th><th class="n">Sides</th><th>Faces</th><th class="n">Vaastu</th>${PUB ? '' : '<th class="n">Price</th>'}</tr>`;
-    L.plots.forEach(q => { const v = VA.plots[q.id]; h += `<tr data-p="${q.id}" style="cursor:pointer${view.sel === q.id ? ';background:#2a2210' : ''}"><td>${q.type === 'utility' ? q.id : q.id}${q.type === 'villa' ? ' (villa)' : ''}${q.corner ? ' ◢' : ''}</td><td class="n">${f0(q.sqft)}</td><td class="n">${f1(q.area)}</td><td class="n">${Ls(q.frontM)}</td><td class="n">${Ls(q.rearM)}</td><td class="n">${(q.sideM || []).map(Ls).join(' / ')}</td><td>${q.type === 'utility' ? q.label : q.facing}</td><td class="n">${v ? `<span style="color:${VCOL[v.grade]}">${v.score}</span>` : '-'}</td>${PUB ? '' : `<td class="n">${q.type === 'utility' ? '-' : lk(price(q))}</td>`}</tr>`; });
+    L.plots.forEach(q => { const v = VA.plots[q.id]; h += `<tr data-p="${q.id}" style="cursor:pointer${view.sel === q.id ? ';background:#e3f1f4' : ''}"><td>${q.type === 'utility' ? q.id : q.id}${q.type === 'villa' ? ' (villa)' : ''}${q.corner ? ' ◢' : ''}</td><td class="n">${f0(q.sqft)}</td><td class="n">${f1(q.area)}</td><td class="n">${Ls(q.frontM)}</td><td class="n">${Ls(q.rearM)}</td><td class="n">${(q.sideM || []).map(Ls).join(' / ')}</td><td>${q.type === 'utility' ? q.label : q.facing}</td><td class="n">${v ? `<span style="color:${VCOL[v.grade]}">${v.score}</span>` : '-'}</td>${PUB ? '' : `<td class="n">${q.type === 'utility' ? '-' : lk(price(q))}</td>`}</tr>`; });
     h += `<tr class="tot"><td>${S.plotCount} plots</td><td class="n">${f0(S.saleArea * SQFT)}</td><td colspan="6"></td>${PUB ? '' : `<td class="n">${cr(L.plots.reduce((s, q) => s + price(q), 0))}</td>`}</tr></table>`;
     h += `<p class="note">◢ = corner plot. The rows are cut into equal areas, so the end plots next to the skewed boundary walls are slightly trapezoidal: their two side lengths differ. Final dimensions will move by about ±1% once the TILR plan replaces the Google Maps trace.</p>`;
   }
@@ -1037,12 +1271,12 @@ function renderTab() {
     h += OPTIONS_VERDICT();
   }
   if (tab === 'vas') {
-    const st = { good: ['✓', 'var(--green)'], warn: ['!', 'var(--amber)'], bad: ['✗', 'var(--red)'] };
+    const st = { good: ['OK', 'var(--green)'], warn: ['!', 'var(--amber)'], bad: ['No', 'var(--red)'] };
     h += `<div class="cards">${card('Site checks', VA.siteScore + '/100', VA.site.filter(c => c.status === 'good').length + ' of ' + VA.site.length + ' pass', VA.siteScore >= 70 ? 'g' : 'a')}${card('Average plot', f0(VA.avgPlot) + '/100', f0(VA.goodFacingShare * 100) + '% of plots face E or N', 'a')}</div>`;
     h += `<p style="font-size:12px;color:var(--mute)">Turn on the <b>Vaastu</b> button on the plan to colour the plots by score and overlay the nine zones. These are traditional rules, not engineering. They are here because Saoner buyers ask about them and pay more for east- and north-facing plots.</p>`;
-    h += `<h4>Site</h4><table>${VA.site.map(c => `<tr><td style="color:${st[c.status][1]};font-weight:700;width:18px">${st[c.status][0]}</td><td><b>${c.label}</b> <span style="color:var(--mute);font-size:11px">(${c.src === 'classical' ? 'classical text' : 'modern practice'})</span><br><span style="color:#cfd7e0">${c.detail}</span></td></tr>`).join('')}</table>`;
+    h += `<h4>Site</h4><table>${VA.site.map(c => `<tr><td style="color:${st[c.status][1]};font-weight:700;width:28px">${st[c.status][0]}</td><td><b>${c.label}</b> <span style="color:var(--mute);font-size:11px">(${c.src === 'classical' ? 'classical text' : 'modern practice'})</span><br><span>${c.detail}</span></td></tr>`).join('')}</table>`;
     h += `<h4>Plots</h4><table><tr><th>Plot</th><th>Faces</th><th class="n">Score</th><th>Why</th></tr>`;
-    Object.entries(VA.plots).forEach(([id, v]) => h += `<tr data-p="${id}" style="cursor:pointer"><td>${id}</td><td>${v.facing}</td><td class="n" style="color:${VCOL[v.grade]};font-weight:700">${v.score} ${v.grade}</td><td style="font-size:11px;color:#cfd7e0">${v.notes.join(' · ')}</td></tr>`);
+    Object.entries(VA.plots).forEach(([id, v]) => h += `<tr data-p="${id}" style="cursor:pointer"><td>${id}</td><td>${v.facing}</td><td class="n" style="color:${VCOL[v.grade]};font-weight:700">${v.score} ${v.grade}</td><td style="font-size:12px">${v.notes.join(' · ')}</td></tr>`);
     h += `</table>` + VAASTU_NOTES();
   }
   if (tab === 'boq') {
@@ -1097,6 +1331,7 @@ function renderTab() {
     h += `<h4>Site checklist for the engineer</h4><ul class="chk"><li>Walk the full wall: length and condition of each run, breaches, foundation, height. The BOQ assumes "repair"; switch it to "new" if needed.</li><li>Confirm the gate position and width. Measure the distance from the NE corner.</li><li>Lane: width at the narrowest point, surface, drain, any encroachment.</li><li>Soil: 2–3 trial pits, 1.5 m deep, with CBR and FDD. Black cotton soil would change the pavement design (sub-base or lime stabilisation).</li><li>Trees and stumps to keep or remove. Any HT line or easement over the site.</li></ul>`;
   }
   if (tab === 'cmt') h += cmtHTML();
+  if (tab === 'des') h += desHTML();
   if (tab === 'evi') {
     h += `<div class="evi"><p>The boundary Aranya traced in Google Maps (11 Nov 2026): 5,618.20 m², 303.10 m perimeter. The labels on it are cumulative distances, not side lengths. The side lengths worked out from it are 67.4 / 86.5 / 66.2 / 83.0 m.</p><img src="${EVIDENCE_SRC}" alt="Google Maps measurement"><p style="margin-top:12px">The 2D plan's satellite underlay is georeferenced from four landmarks (fit residual about 1 px, roughly 0.15 m). Turn on "Satellite" in 2D to check the traced boundary against it.</p></div>`;
   }
@@ -1106,6 +1341,7 @@ function renderTab() {
   el.querySelectorAll('tr[data-p]').forEach(r => r.onclick = () => { view.sel = r.dataset.p; renderTab(); draw(); });
   el.querySelectorAll('tr[data-o]').forEach(r => r.onclick = () => { const o = E.PRESETS.find(x => x.id === r.dataset.o); Object.assign(prm, { villas: 0, frontage: E.DEFAULTS.frontage }, o.p); recalc(); fitView(); draw(); flash('Loaded: ' + o.name); });
   if (tab === 'pf') drawCF();
+  if (tab === 'des') wireDes(el);
 }
 function ROAD_RULE(w, scheme) { return RULES.road(w, scheme); }
 function OPTIONS_VERDICT() { return RULES.verdict(); }
@@ -1301,14 +1537,14 @@ function draw2D() {
   g.strokeStyle = COL.cl; g.setLineDash([8, 4, 2, 4]); g.lineWidth = 1;
   L.centrelines.forEach(c => { if (c.pts.length < 2) return; const a = W2(c.pts[0]), b = W2(c.pts[1]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); });
   g.setLineDash([]);
-  if (view.ch) E.chainages(L).forEach(t => { const a = W2(t.a), b = W2(t.b); g.strokeStyle = COL.cl; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); if (view.sc > 3) text2(t.lp, t.label, { font: '9px ui-monospace,monospace', color: '#ffe680', bg: '#000b' }); });
+  if (view.ch) E.chainages(L).forEach(t => { const a = W2(t.a), b = W2(t.b); g.strokeStyle = COL.cl; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); if (view.sc > 3) text2(t.lp, t.label, { font: '9px "IBM Plex Sans",sans-serif', color: '#ffe680', bg: '#000b' }); });
   L.roads.forEach(r => { if (view.sc > 2.5) text2(E.centroid(r.poly), r.name.toUpperCase(), { font: '600 10px system-ui', color: '#111', rot: r.angle }); });
   if (view.dims) {
     const seen = new Set(), minSc = 3.4;
     if (view.sc > minSc) L.plots.forEach(q => (q.sides || []).forEach(sd => {
       const m = [(sd.a[0] + sd.b[0]) / 2, (sd.a[1] + sd.b[1]) / 2], key = m.map(v => v.toFixed(1)).join(','); if (seen.has(key) || sd.len * view.sc < 26) return; seen.add(key);
       const ang = Math.atan2(sd.b[1] - sd.a[1], sd.b[0] - sd.a[0]) * 180 / Math.PI;
-      text2([m[0] - sd.n[0] * (5 / view.sc), m[1] - sd.n[1] * (5 / view.sc)], Ls(sd.len), { font: '600 9px ui-monospace,Consolas,monospace', color: '#5a1d00', rot: ang });
+      text2([m[0] - sd.n[0] * (5 / view.sc), m[1] - sd.n[1] * (5 / view.sc)], Ls(sd.len), { font: '600 9px "IBM Plex Sans",sans-serif', color: '#5a1d00', rot: ang });
     }));
     const ticks = E.chainages(L).map(t => [(t.a[0] + t.b[0]) / 2, (t.a[1] + t.b[1]) / 2]);
     L.centrelines.forEach(c => { if (c.len < 14) return; const u = [(c.pts[1][0] - c.pts[0][0]) / c.len, (c.pts[1][1] - c.pts[0][1]) / c.len], nn = [-u[1], u[0]], h = prm.roadW / 2;
@@ -1397,7 +1633,7 @@ window.addEventListener('resize', resize);
 // ---------- boot
 prm = { ...E.DEFAULTS }; rates = { ...E.RATE_DEFAULTS }; fin = { ...E.FIN_DEFAULTS }; loadHash();
 if (PUB) document.body.classList.add('pub'); if (!PRIV) document.querySelectorAll('#bcmt').forEach(b => b.remove());
-buildControls(); buildTabs(); resize(); fitView(); recalc(); loadComments();
+buildControls(); buildTabs(); resize(); fitView(); recalc(); pushHist(); loadComments(); loadDesigns();
 </script>
 </body>
 </html>
