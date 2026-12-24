@@ -123,7 +123,7 @@ details.adv{margin-top:8px}details.adv>summary{cursor:pointer;font-weight:600;pa
 <body>
 <header>
   <h1>Saoner Layout Studio <span style="color:var(--amber)">v3</span></h1>
-  <span class="sub">Saoner, Nagpur district · concept layout for discussion · build 2026-12-17</span>
+  <span class="sub">Saoner, Nagpur district · concept layout for discussion · build 2026-12-24</span>
   <span class="sp"></span>
   <button class="btn" id="bundo" onclick="undo()" title="Undo" aria-label="Undo">↶ Undo</button>
   <button class="btn" id="bredo" onclick="redo()" title="Redo" aria-label="Redo">↷</button>
@@ -817,7 +817,7 @@ details.adv{margin-top:8px}details.adv>summary{cursor:pointer;font-weight:600;pa
   function compare(site, base, rates, fin) {
     return PRESETS.map(o => {
       const prm = Object.assign({}, base, o.p), L = layout(site, prm), B = boq(L, rates), F = proforma(L, B, fin), V = vaastu(L);
-      return { id: o.id, name: o.name, p: o.p, plots: L.stats.plotCount, avgSqft: L.stats.avgPlotSqft, saleSqft: L.stats.saleArea * SQFT, salePct: L.stats.salePct, roadPct: L.stats.roadPct,
+      return { id: o.id, name: o.name, p: o.p, failing: ruleCheck(L).filter(r => r.ok === false).map(r => r.title), plots: L.stats.plotCount, avgSqft: L.stats.avgPlotSqft, saleSqft: L.stats.saleArea * SQFT, salePct: L.stats.salePct, roadPct: L.stats.roadPct,
         civil: B.civilTotal + B.villaTotal, revenue: F.revenue, postTax: F.postTax, irr: F.irrAnnual, months: F.horizon, peak: F.peakCapital,
         vaastuAvg: V.avgPlot, vaastuSite: V.siteScore, goodFacing: V.goodFacingShare, warn: L.warn, os: L.osInfo, ratioOK: L.plots.filter(q => q.type !== 'utility').every(q => { const r = q.depthM / q.frontM; return r >= 1.4 && r <= 2.6; }) };
     });
@@ -1097,7 +1097,7 @@ function toggleModal(on) { document.getElementById('modal').style.display = on ?
 
 // ---------- comments (private suite only; stored in D1 via /api/comments)
 let CMTS = [], cmtArm = false;
-const LAYOUT_VER = 'v2.1-2026-12-17';
+const LAYOUT_VER = 'v2.1-2026-12-24';
 async function loadComments() { if (!PRIV) return; try { const r = await fetch('/api/comments?project=saoner', { credentials: 'same-origin' }); if (r.ok) { CMTS = (await r.json()).comments || []; draw(); if (tab === 'cmt') renderTab(); } } catch (e) { } }
 function armComment() { if (view.mode !== '2d') setMode('2d'); cmtArm = !cmtArm; document.getElementById('cmtbar').style.display = cmtArm ? 'block' : 'none'; document.getElementById('bcmt').classList.toggle('on', cmtArm); }
 async function placeComment(p) {
@@ -1250,7 +1250,6 @@ function renderTab() {
       ? `<div class="note"><b>Layout logic (central spine).</b> A short gate road runs west from the east gate to one north–south spine road. Plots on its east side face west; plots on its west side face east and back onto the 10% open space along the wooded west edge. You get fewer, larger and deeper plots (about ${f0(S.avgPlotSqft)} sqft each), less road, and the centre of the site stays open as road. Long, narrow plots score lower on Vaastu, and big plots usually sell more slowly in Saoner.</div>`
       : `<div class="note"><b>Layout logic (twin cul-de-sacs).</b> The east gate opens onto an entry connector, which feeds two roads (A and B) running parallel to the north and south walls. Four rows of plots back onto each other between them, half facing north and half facing south. The 10% open space sits along the wooded west edge where both roads end. ${prm.utilMode === 'vaastu' ? 'The transformer pocket is at the SE (Agni) corner and the sump at the NE (Ishanya) corner.' : ''}</div>`;
     h += `<div class="note"><b>Vaastu:</b> site checks ${VA.siteScore}/100, average plot ${f0(VA.avgPlot)}/100, ${f0(VA.goodFacingShare * 100)}% of plots face east or north. See the Vaastu tab. ${PUB ? '' : '<b>Options:</b> seven layouts compared in the Options tab.'}</div>`;
-    if (!PUB) h += `<div class="note green"><b>Honest range.</b> At ₹1,500/sqft the post-tax profit is about ${cr(quick({ plotRate: 1500 }).postTax)}. At ₹2,200 it's about ${cr(quick({ plotRate: 2200 }).postTax)}. Selling at half the speed (0.75 plots/month) gives ${cr(quick({ absorption: 0.75 }).postTax)}, finishing in ${quick({ absorption: 0.75 }).horizon} months. Before trusting any of these, get 3–5 recent registry rates for interior plots near SBI Saoner.</div>`;
   }
   if (tab === 'plots') {
     const u = units === 'm' ? 'm' : 'ft';
@@ -1262,11 +1261,11 @@ function renderTab() {
   }
   if (tab === 'opt') {
     if (!OPTS) OPTS = E.compare(SITE, prm, rates, fin);
-    const best = k => OPTS.reduce((b, o) => o[k] > b[k] ? o : b, OPTS[0]).id;
+    const legal = OPTS.filter(o => !o.failing.length), best = k => legal.length ? legal.reduce((b, o) => o[k] > b[k] ? o : b, legal[0]).id : null;   // never highlight a layout that breaks the rules
     const bPT = best('postTax'), bV = best('vaastuAvg');
     h += `<p style="color:var(--mute);font-size:12px;margin:0 0 6px">The same engine runs each layout with your current rates, prices and costs. Tap a row to load it onto the plan.</p>`;
     h += `<table><tr><th>Option</th><th class="n">Plots</th><th class="n">Avg sqft</th><th class="n">Saleable</th><th class="n">Roads</th><th class="n">Profit after tax</th><th class="n">IRR</th><th class="n">Vaastu</th><th>Rules</th></tr>`;
-    OPTS.forEach(o => { const osBad = o.os && !(o.os.minDimOK && o.os.ratioOK && o.os.access); const leg = osBad ? { t: 'Park fails UDCPR 3.4.6/3.4.8', c: 'var(--red)' } : ROAD_RULE(o.p.roadW, o.p.scheme); h += `<tr data-o="${o.id}" style="cursor:pointer"><td>${o.name}</td><td class="n">${o.plots}</td><td class="n">${f0(o.avgSqft)}</td><td class="n">${f1(o.salePct)}%</td><td class="n">${f1(o.roadPct)}%</td><td class="n" style="${o.id === bPT ? 'color:var(--green);font-weight:700' : ''}">${cr(o.postTax)}</td><td class="n">${o.irr === null ? '-' : f0(o.irr) + '%'}</td><td class="n" style="${o.id === bV ? 'color:var(--green);font-weight:700' : ''}">${f0(o.vaastuAvg)} · ${f0(o.goodFacing * 100)}% E/N</td><td><span style="color:${leg.c}">${leg.t}</span></td></tr>`; });
+    OPTS.forEach(o => { const leg = o.failing.length ? { t: 'Fails: ' + o.failing.join(', '), c: 'var(--red)' } : ROAD_RULE(o.p.roadW, o.p.scheme); h += `<tr data-o="${o.id}" style="cursor:pointer"><td>${o.name}</td><td class="n">${o.plots}</td><td class="n">${f0(o.avgSqft)}</td><td class="n">${f1(o.salePct)}%</td><td class="n">${f1(o.roadPct)}%</td><td class="n" style="${o.id === bPT ? 'color:var(--green);font-weight:700' : ''}">${cr(o.postTax)}</td><td class="n">${o.irr === null ? '-' : f0(o.irr) + '%'}</td><td class="n" style="${o.id === bV ? 'color:var(--green);font-weight:700' : ''}">${f0(o.vaastuAvg)} · ${f0(o.goodFacing * 100)}% E/N</td><td><span style="color:${leg.c}">${leg.t}</span></td></tr>`; });
     h += `</table>`;
     h += OPTIONS_VERDICT();
   }
